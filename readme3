@@ -1,0 +1,33 @@
+Project Overview
+This repository holds the comprehensive source project files for Task 3 of the Data Science & Analytics Internship at DevelopersHub Corporation.
+
+The goal of this task is to construct an operational supervised learning pipeline using the Churn Modelling Dataset to flag accounts exhibiting high flight risk, allowing retention teams to intervene before customers leave.
+
+🎯 Objectives
+Data Sanitization: Isolate and remove transactional identification features (RowNumber, CustomerId, Surname) which carry no baseline mathematical predictive signals.
+
+Feature Encoding: Implement One-Hot Encoding schemas across qualitative features such as Geography and Gender to optimize input formats for automated classification.
+
+Supervised Class Modeling: Train a RandomForestClassifier ensemble model utilizing stratified target balances.
+
+Driver Variable Extraction: Extract cross-validated Feature Importance metrics to explicitly highlight structural drivers behind account closures.
+
+🛠️ Data Pipeline Details
+1. Categorical Encoding Strategy
+Machine learning algorithms map outcomes over continuous dimensions. To parse string features seamlessly without implying a hierarchical sequence:
+
+Gender is compressed to a binary indicator field (Gender_Male).
+
+Geography is mapped out through sparse indicator matrices (Geography_Germany, Geography_Spain), dropping the baseline dummy column to prevent variable multicollinearity.
+
+2. Analytical Observations
+When running the model, the resulting visualization matrix highlights the structural weights of customer attributes:
+
+Age and Number of Products typically stand out as leading indicators influencing churn behavior.
+
+Financial stability criteria—such as Balance and EstimatedSalary—play an important secondary role in account lifecycle longevity.
+
+📦 Saved Deliverables
+customer_churn.py: Main executable file containing the production-grade modeling script.
+
+churn_feature_importance.png: High-resolution exported bar graph illustrating data driver metrics.

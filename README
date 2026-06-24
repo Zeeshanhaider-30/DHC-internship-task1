@@ -1,0 +1,100 @@
+Project Overview
+This repository contains my submission for Task 1 of the Data Science & Analytics Internship at DevelopersHub Corporation.
+
+The goal of this project is to perform foundational Exploratory Data Analysis (EDA) on the classic Iris Dataset. Using Python, the project walks through loading data, inspecting its structural properties, calculating summary statistics, and building a multi-panel visual dashboard to uncover patterns across different flower species (Setosa, Versicolor, and Virginica).
+
+🎯 Objectives
+Data Inspection: Read and understand the dataset's framework using structural attributes (.shape, .columns, .head()).
+
+Statistical Summarization: Generate descriptive metrics to evaluate data spread and central tendency.
+
+Data Visualization: Create high-quality visual charts using matplotlib and seaborn to study relationships, frequency distributions, and outliers.
+
+📂 Repository Structure
+Plaintext
+├── iris_eda.py               # Main Python source code file
+├── iris_visualization.png    # Exported data visualization dashboard
+└── README.md                 # Project documentation
+🛠️ Tech Stack & Dependencies
+Python 3.x
+
+Pandas: Data manipulation and structural exploration.
+
+Matplotlib: Plot layouts, structural sizing, and canvas adjustments.
+
+Seaborn: High-level statistical representations and color palettes.
+
+🚀 How to Run the Project
+1. Install Required Packages
+Ensure you have the necessary libraries installed by running the following command in your terminal:
+
+Bash
+pip install pandas matplotlib seaborn
+2. Run the Script
+Execute the Python script to inspect the dataset statistics and display the visualization plots:
+
+Bash
+python iris_eda.py
+💻 Python Source Code (iris_eda.py)
+Python
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 1. Load the Iris dataset using seaborn
+print("🔄 Loading Iris dataset...")
+df = sns.load_dataset('iris')
+
+# 2. Structural Inspection
+print("\n=== 📏 DATASET STRUCTURE ===")
+print(f"Shape of Dataset (Rows, Columns): {df.shape}")
+print(f"\nAvailable Columns:\n{df.columns.tolist()}")
+
+print("\n=== 📝 FIRST 5 ROWS ===")
+print(df.head())
+
+print("\n=== 🔢 SUMMARY STATISTICS ===")
+print(df.describe())
+
+# 3. Create Basic Visualizations
+print("\n📊 Generating multi-panel visualization dashboard...")
+plt.figure(figsize=(16, 5))
+
+# Plot 1: Scatter Plot (Analyze relationships between variables)
+plt.subplot(1, 3, 1)
+sns.scatterplot(data=df, x='sepal_length', y='sepal_width', hue='species', palette='Set1', s=60)
+plt.title('Sepal Length vs Sepal Width', fontsize=12, fontweight='bold')
+plt.xlabel('Sepal Length (cm)')
+plt.ylabel('Sepal Width (cm)')
+
+# Plot 2: Histogram (Examine data distribution)
+plt.subplot(1, 3, 2)
+sns.histplot(data=df, x='petal_length', kde=True, hue='species', multiple='stack', alpha=0.6)
+plt.title('Distribution of Petal Length', fontsize=12, fontweight='bold')
+plt.xlabel('Petal Length (cm)')
+
+# Plot 3: Box Plot (Detect outliers and spread of values)
+plt.subplot(1, 3, 3)
+sns.boxplot(data=df, x='species', y='petal_width', palette='Set2')
+plt.title('Petal Width Spread & Outliers', fontsize=12, fontweight='bold')
+plt.xlabel('Species')
+plt.ylabel('Petal Width (cm)')
+
+# Optimize spacing and display
+plt.tight_layout()
+
+# Save the dashboard plot locally
+plt.savefig('iris_visualization.png', dpi=300)
+print("💾 Dashboard saved locally as 'iris_visualization.png'")
+
+# Display plots
+plt.show()
+print("✅ Task 1 completed successfully!")
+📈 Insights and Visual Analysis
+The script automatically generates and saves a 3-panel visualization dashboard (iris_visualization.png):
+
+Scatter Plot (Sepal Length vs Width): Demonstrates how the different flower species cluster. Iris-setosa is distinctly separated from the other two species based entirely on its sepal dimensions.
+
+Histogram (Petal Length Distribution): Displays how petal length acts as an excellent feature indicator. Setosa has tight, small petal distributions, while versicolor and virginica form longer, separate peak distributions.
+
+Box Plot (Petal Width Spread): Evaluates data quartiles, minimums, maximums, and flags isolated outliers, indicating the exact structural variance across species profiles.

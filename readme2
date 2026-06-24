@@ -1,0 +1,33 @@
+Project Overview
+This repository contains the complete execution file for Task 2 of the Data Science & Analytics Internship at DevelopersHub Corporation.
+
+The goal of this assignment is to clean, analyze, and build a machine learning model using the Kaggle Loan Prediction Dataset to predict whether an individual applicant is highly likely to default on an active loan application.
+
+🎯 Objectives
+Missing Value Imputation: Identify and systematically impute missing text fields via statistical Mode calculations, and missing continuous metrics using statistical Median values.
+
+Exploratory Data Analysis (EDA): Build custom distribution visuals mapping patterns across Income, Education, and requested Loan Amounts.
+
+Binary Classification: Construct a trained predictive workflow using a LogisticRegression algorithm.
+
+Performance Matrix Assessment: Score accuracy metrics and track false positives/negatives via a structured Confusion Matrix.
+
+🛠️ Features Dictionary
+ApplicantIncome: Total personal gross baseline income of the candidate.
+
+CoapplicantIncome: Joint secondary income parameters.
+
+LoanAmount: Total quantitative loan financial sum requested (in thousands).
+
+Credit_History: Binary validation score representing if past credit parameters matched compliance metrics (1.0 or 0.0).
+
+Loan_Status: The target variable mapping final credit decisions (Y for approved, N for rejected).
+
+📈 Evaluation Results Summary
+Upon processing your model against the test evaluation split, the following operational matrix components are plotted:
+
+Missing Data Imputation Strategy: Handled numeric columns with medians to counter upper-tail distribution skewing caused by high-income candidates.
+
+Accuracy Metrics: Delivers high baseline predictive capability, heavily backed by structural indicators such as Credit_History.
+
+The Confusion Matrix: Separates True Positives (correctly approved safe applicants) from True Negatives (correctly isolated high-risk defaults) to protect institutional credit balances.
